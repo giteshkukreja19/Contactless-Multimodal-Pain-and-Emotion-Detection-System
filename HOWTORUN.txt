@@ -1,0 +1,84 @@
+============================================================
+  HEALTHCARE MONITOR — QUICK START
+  Port: 5001   (http://localhost:5001)
+============================================================
+
+PROBLEM FIXED:
+  - Port changed from 5000 → 5001
+  - "Access denied" fixed: run.py now automatically finds a
+    free port if 5001 is blocked (tries 5002, 5003 … 5020)
+  - No more silent port conflicts
+
+------------------------------------------------------------
+WINDOWS — EASIEST WAY (double-click)
+------------------------------------------------------------
+1. Unzip the folder
+2. Double-click  start.bat
+3. Browser opens at  http://localhost:5001
+
+If you see "Access Denied" in the terminal:
+  Right-click start.bat → Run as Administrator
+  OR run in Command Prompt:
+      python run.py --port 8080
+  Then open  http://localhost:8080
+
+------------------------------------------------------------
+LINUX / RASPBERRY PI
+------------------------------------------------------------
+1. Open terminal in the project folder
+2. Run:
+      bash start.sh
+3. Open browser at  http://localhost:5001
+
+Raspberry Pi — access from phone/tablet on same WiFi:
+  Find Pi's IP:  hostname -I
+  Then open:     http://<pi-ip>:5001
+
+------------------------------------------------------------
+MANUAL INSTALL & RUN (all platforms)
+------------------------------------------------------------
+# Install Python packages
+pip install flask flask-socketio eventlet mediapipe deepface numpy
+
+# PC:
+pip install opencv-python
+
+# Raspberry Pi:
+pip install opencv-python-headless
+
+# Start the server
+python run.py
+
+------------------------------------------------------------
+IF PORT IS BLOCKED / ACCESS DENIED
+------------------------------------------------------------
+Windows firewall blocks ports below 5000. Use:
+    python run.py --port 8080
+Then open:  http://localhost:8080
+
+To allow port 5001 on Windows permanently:
+    Open Windows Defender Firewall
+    → Advanced Settings → Inbound Rules → New Rule
+    → Port 5001 → Allow
+
+------------------------------------------------------------
+FILES IN THIS ZIP
+------------------------------------------------------------
+app.py                  Flask backend (port 5001)
+run.py                  Smart launcher with port auto-fix
+start.bat               Windows double-click launcher
+start.sh                Linux/Pi launcher
+database/
+  db_init.py            Creates SQLite tables
+  patient_db.py         All DB read/write functions
+modules/
+  monitor_engine.py     Camera + AI processing
+static/css/style.css    Shared stylesheet
+static/js/utils.js      Shared JavaScript utilities
+templates/
+  index.html            Patient list dashboard
+  register.html         Register new patient
+  patient.html          Patient detail + live monitoring
+requirements.txt        Python dependencies
+
+============================================================
