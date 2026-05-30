@@ -1,0 +1,59 @@
+# Healthcare Monitoring System - Requirements
+# Python 3.8+
+
+# Web Framework
+flask==2.3.2
+flask-cors==4.0.0
+werkzeug==2.3.6
+
+# Computer Vision & AI
+opencv-python==4.8.0.74
+numpy==1.24.3
+pillow==10.0.0
+scikit-image==0.21.0
+
+# Deep Learning - Emotion Detection
+deepface==0.0.75
+tensorflow==2.13.0
+# OR use PyTorch instead:
+# torch==2.0.1
+# torchvision==0.15.2
+
+# Image Processing
+scipy==1.11.1
+
+# Data Processing
+pandas==2.0.3
+
+# HTTP Client
+requests==2.31.0
+
+# Optional: For production deployment
+gunicorn==21.2.0
+python-dotenv==1.0.0
+
+# Optional: For database
+# sqlalchemy==2.0.20
+# psycopg2-binary==2.9.7  # PostgreSQL
+
+# Optional: For caching
+# redis==5.0.0
+
+# Optional: For authentication
+# pyjwt==2.8.0
+# flask-jwt-extended==4.5.2
+
+# Optional: For rate limiting
+# flask-limiter==3.5.0
+
+# Optional: For monitoring
+# prometheus-client==0.17.1
+
+# Optional: For async tasks
+# celery==5.3.1
+
+# Development
+pytest==7.4.0
+pytest-cov==4.1.0
+black==23.7.0
+flake8==6.0.0
